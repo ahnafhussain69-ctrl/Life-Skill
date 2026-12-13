@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jibon Shikkha And Dokkho - Interactive Learning Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=9.4">
+</head>
+
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="auth-container" id="auth-screen-container">
+
+    <div class="auth-hero-side">
+      <div class="auth-pill-badge">Free for students and young adults</div>
+      <h1 class="auth-hero-title">
+        Learn computer skills and<br>
+        life skills, one small step<br>
+        at a time.
+      </h1>
+      <p class="auth-hero-subtitle">
+        Practise typing and saving, spot online scams, plan a<br>
+        budget and write your first CV.
+      </p>
+    </div>
+
+    <div class="auth-form-side" id="view-auth-login">
+      <div class="auth-form-box">
+        <h2 class="auth-form-heading">Log in</h2>
+        <p class="auth-form-subtext">New here? <a onclick="navigateTo('auth-signup')" style="cursor: pointer;">Sign
+            up</a></p>
+
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Email (required)</label>
+            <input type="email" id="login-email-input" class="form-input" value="ayesha@example.com"
+              placeholder="name@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password (required)</label>
+            <div class="input-with-button">
+              <input type="password" id="login-password-input" class="form-input" value="password123"
+                placeholder="Enter password" required>
+              <button type="button" class="btn-input-addon" id="btn-login-show-pass"
+                onclick="togglePasswordVisibility('login-password-input', 'btn-login-show-pass')">Show</button>
+            </div>
+          </div>
+
+          <div class="auth-remember-row">
+            <label class="checkbox-label">
+              <input type="checkbox" checked> Remember me
+            </label>
+            <a onclick="openForgotPasswordModal()"
+              style="cursor: pointer; color: var(--primary-teal); font-weight: 600;">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary-teal">Log In</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="auth-form-side" id="view-auth-signup" style="display: none;">
+      <div class="auth-form-box">
+        <h2 class="auth-form-heading">Create your account</h2>
+        <p class="auth-form-subtext">Already registered? <a onclick="navigateTo('auth-login')"
+            style="cursor: pointer;">Log in</a></p>
+
+        <form onsubmit="handleSignupSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Full name (required)</label>
+            <input type="text" id="signup-name-input" class="form-input" placeholder="e.g. Ayesha Rahman" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email (required)</label>
+            <input type="email" id="signup-email-input" class="form-input" placeholder="e.g. ayesha@example.com"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password (required)</label>
+            <input type="password" id="signup-pass-1" class="form-input" placeholder="At least 6 characters"
+              minlength="6" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm password (required)</label>
+            <input type="password" id="signup-pass-2" class="form-input" placeholder="Repeat your password"
+              minlength="6" required>
+          </div>
+
+          <div id="signup-error-box" class="form-error-msg"
+            style="display: none; color: #dc2626; font-size: 0.85rem; margin-bottom: 12px; background: #fee2e2; padding: 8px 12px; border-radius: 6px;">
+            Passwords do not match. Type the same password again and retry.
+          </div>
+
+          <button type="submit" class="btn-primary-teal">Sign up</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="app-container" id="app-screen-container" style="display: none;">
+
+    <aside class="app-sidebar">
+      <div class="sidebar-logo" onclick="navigateTo('dashboard')" style="cursor: pointer;">Jibon Shikkha And Dokkho
+      </div>
+
+      <div id="sidebar-learner-menu">
+        <ul class="sidebar-menu">
+          <li class="sidebar-item active" data-view="dashboard" onclick="navigateTo('dashboard')">
+            <span class="sb-icon">🏠</span> Dashboard
+          </li>
+        </ul>
+
+        <div class="sidebar-section-title">CORE FEATURES (6)</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item" data-view="computer-typing" onclick="navigateTo('computer-typing')">
+            <span class="sb-icon">⌨️</span> 1. Typing Practice
+          </li>
+          <li class="sidebar-item" data-view="computer-shortcuts" onclick="navigateTo('computer-shortcuts')">
+            <span class="sb-icon">⚡</span> 2. Keyboard Shortcuts
+          </li>
+          <li class="sidebar-item" data-view="lifeskills-budget" onclick="navigateTo('lifeskills-budget')">
+            <span class="sb-icon">💰</span> 3. Budget Planner
+          </li>
+          <li class="sidebar-item" data-view="lifeskills-cv" onclick="navigateTo('lifeskills-cv')">
+            <span class="sb-icon">📄</span> 4. CV Builder & Export
+          </li>
+          <li class="sidebar-item" data-view="ai-assistant" onclick="navigateTo('ai-assistant')">
+            <span class="sb-icon">🤖</span> 5. AI Assistant
+          </li>
+          <li class="sidebar-item" data-view="progress" onclick="navigateTo('progress')">
+            <span class="sb-icon">📈</span> 6. Progress Tracker
+          </li>
+        </ul>
+
+        <div class="sidebar-section-title">ACCOUNT</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item" data-view="profile" onclick="navigateTo('profile')">
+            <span class="sb-icon">👤</span> My Profile
+          </li>
+        </ul>
+      </div>
+
+      <div id="sidebar-admin-menu" style="display: none;">
+        <div class="sidebar-section-title">ADMINISTRATION</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item active" data-view="admin" onclick="navigateTo('admin')">
+            <span class="sb-icon">⚙️</span> Admin Overview
+          </li>
+          <li class="sidebar-item" data-view="admin-students"
+            onclick="navigateTo('admin'); document.getElementById('admin-students-section')?.scrollIntoView({behavior:'smooth'});">
+            <span class="sb-icon">👥</span> Registered Students
+          </li>
+        </ul>
+
+        <div style="margin: 1.25rem 0 0.5rem; padding: 0 10px;">
+          <button class="btn-outline-dark"
+            style="width: 100%; font-size: 0.8rem; color: var(--text-dark); border-color: var(--border-input);"
+            onclick="CurrentUser.role='Learner'; updateHeaderIdentity(); navigateTo('dashboard'); showToast('Switched to Student Dashboard preview.', 'info');">
+            👁️ Preview Student View
+          </button>
+        </div>
+      </div>
+
+      <div
+        style="margin-top: auto; padding: 14px 10px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem;">
+        <a onclick="logout()"
+          style="color: #f87171; text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 600;">
+          <span>🚪</span> Log Out
+        </a>
+      </div>
+    </aside>
+
+    <main class="app-main">
+
+      <div class="top-meta-row">
+        <span class="user-identity-text" id="top-user-identity">Ayesha Rahman · Learner</span>
+
+        <div class="top-actions-cluster">
+          <button class="lang-switch-pill" id="btn-lang-toggle" onclick="toggleLanguage()">
+            🌐 বাংলায় দেখুন
+          </button>
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-dashboard">
+
+        <div class="dash-hero-banner">
+          <div class="dash-hero-content">
+            <span class="dash-hero-pill">✨ Interactive Learning Workspace</span>
+            <h1 class="page-title" id="dash-welcome-title" style="color: #ffffff; margin-bottom: 6px;">Welcome back,
+              Ayesha</h1>
+            <p class="page-subtitle" id="dash-welcome-sub" style="color: #a7f3d0; margin-bottom: 0;">You are 42% of the
+              way through your learning plan.</p>
+          </div>
+          <div class="dash-hero-actions">
+            <button class="btn-dash-light" onclick="navigateTo('computer-typing')">⌨️ Start Typing Test</button>
+            <button class="btn-dash-glass" onclick="navigateTo('ai-assistant')">🤖 Ask AI</button>
+          </div>
+        </div>
+
+        <div class="stats-grid-3">
+          <div class="card stat-metric-card">
+            <div class="dash-kpi-head">
+              <h4 data-i18n="overallProgress">Overall progress</h4>
+              <span class="dash-kpi-icon">📈</span>
+            </div>
+            <div class="stat-big-val" id="dash-pct-val">42%</div>
+            <div class="progress-track" style="margin-top: 12px;">
+              <div class="progress-fill" id="dash-pct-bar" style="width: 42%;"></div>
+            </div>
+          </div>
+
+          <div class="card stat-metric-card">
+            <div class="dash-kpi-head">
+              <h4>Learning Modules</h4>
+              <span class="dash-kpi-icon" style="background: #fef3c7; color: #b45309;">🎯</span>
+            </div>
+            <div class="stat-big-val">6 Modules</div>
+            <div class="dash-kpi-sub">Computer &amp; Life Skills</div>
+          </div>
+
+          <div class="card stat-metric-card">
+            <div class="dash-kpi-head">
+              <h4>Skill Mastery</h4>
+              <span class="dash-kpi-icon" style="background: #e0f2fe; color: #0369a1;">🏆</span>
+            </div>
+            <div class="stat-big-val" id="dash-skill-mastery-val">0%</div>
+            <div class="dash-kpi-sub">Consistent Performance</div>
+          </div>
+        </div>
+
+        <div class="split-2-col">
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span class="dash-status-pill">Recommended Focus</span>
+                <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">65% Complete</span>
+              </div>
+              <div class="continue-card-title" style="margin-bottom: 6px;">Personal Budget &amp; Financial Planning
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1.25rem;">
+                Track monthly income, manage expense categories, and visualize your savings rate with an interactive SVG
+                chart.
+              </p>
+            </div>
+            <div>
+              <div class="progress-track" style="margin-bottom: 1.25rem;">
+                <div class="progress-fill" style="width: 65%;"></div>
+              </div>
+              <button class="btn-solid-teal" onclick="navigateTo('lifeskills-budget')">Open Budget Planner →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 14px;">Quick Launch</h4>
+            <div class="dash-quick-grid">
+              <div class="dash-quick-tile" onclick="navigateTo('computer-typing')">
+                <span class="dash-quick-emoji">⌨️</span>
+                <strong>Typing Test</strong>
+                <span>WPM &amp; Accuracy</span>
+              </div>
+              <div class="dash-quick-tile" onclick="navigateTo('lifeskills-budget')">
+                <span class="dash-quick-emoji">💰</span>
+                <strong>Budget Chart</strong>
+                <span>Income &amp; Savings</span>
+              </div>
+              <div class="dash-quick-tile" onclick="navigateTo('lifeskills-cv')">
+                <span class="dash-quick-emoji">📄</span>
+                <strong>CV Builder</strong>
+                <span>Export to PDF</span>
+              </div>
+              <div class="dash-quick-tile" onclick="navigateTo('computer-shortcuts')">
+                <span class="dash-quick-emoji">⚡</span>
+                <strong>Shortcuts</strong>
+                <span>Key Detection</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 2px;">All Learning Modules</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Select any module below to launch its
+                interactive workspace.</p>
+            </div>
+            <button class="btn-outline-dark" onclick="navigateTo('progress')"
+              style="font-size: 0.82rem; padding: 7px 14px;">View Full Progress →</button>
+          </div>
+
+          <div class="modules-summary-row">
+            <div class="module-summary-col card dash-mod-card" onclick="navigateTo('computer-typing')">
+              <div class="dash-mod-top">
+                <span class="dash-mod-icon">⌨️</span>
+                <span class="dash-status-pill">Active</span>
+              </div>
+              <h5>Typing Practice</h5>
+              <div class="module-status-sub">Real-time WPM &amp; accuracy</div>
+              <div class="progress-track" style="margin-top: 12px;">
+                <div class="progress-fill" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <div class="module-summary-col card dash-mod-card" onclick="navigateTo('computer-shortcuts')">
+              <div class="dash-mod-top">
+                <span class="dash-mod-icon">⚡</span>
+                <span class="dash-status-pill">Active</span>
+              </div>
+              <h5>Keyboard Shortcuts</h5>
+              <div class="module-status-sub">Live hardware key detection</div>
+              <div class="progress-track" style="margin-top: 12px;">
+                <div class="progress-fill" style="width: 80%;"></div>
+              </div>
+            </div>
+
+            <div class="module-summary-col card dash-mod-card" onclick="navigateTo('lifeskills-budget')">
+              <div class="dash-mod-top">
+                <span class="dash-mod-icon">💰</span>
+                <span class="dash-status-pill">In Progress</span>
+              </div>
+              <h5>Budget Planner</h5>
+              <div class="module-status-sub">Expenses &amp; SVG Donut Chart</div>
+              <div class="progress-track" style="margin-top: 12px;">
+                <div class="progress-fill" style="width: 85%;"></div>
+              </div>
+            </div>
+
+            <div class="module-summary-col card dash-mod-card" onclick="navigateTo('lifeskills-cv')">
+              <div class="dash-mod-top">
+                <span class="dash-mod-icon">📄</span>
+                <span class="dash-status-pill done">Ready</span>
+              </div>
+              <h5>CV Builder &amp; Export</h5>
+              <div class="module-status-sub">Live preview &amp; PDF export</div>
+              <div class="progress-track" style="margin-top: 12px;">
+                <div class="progress-fill" style="width: 90%;"></div>
+              </div>
+            </div>
+
+            <div class="module-summary-col card dash-mod-card" onclick="navigateTo('ai-assistant')">
+              <div class="dash-mod-top">
+                <span class="dash-mod-icon">🤖</span>
+                <span class="dash-status-pill done">24/7</span>
+              </div>
+              <h5>AI Assistant</h5>
+              <div class="module-status-sub">Interactive Q&amp;A guidance</div>
+              <div class="progress-track" style="margin-top: 12px;">
+                <div class="progress-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="module-summary-col card dash-mod-card" onclick="navigateTo('progress')">
+              <div class="dash-mod-top">
+                <span class="dash-mod-icon">📈</span>
+                <span class="dash-status-pill">Tracked</span>
+              </div>
+              <h5>Progress Tracker</h5>
+              <div class="module-status-sub">Milestones &amp; performance</div>
+              <div class="progress-track" style="margin-top: 12px;">
+                <div class="progress-fill" style="width: 70%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-computer-typing" style="display: none;">
+        <h1 class="page-title">Typing Speed & Accuracy Practice</h1>
+        <p class="page-subtitle">Test and improve your words-per-minute (WPM) speed with real-time countdown timer,
+          dynamic paragraphs, and accuracy scoring.</p>
+
+        <div class="card typing-box-container">
+
+          <div class="typing-metric-row">
+
+            <div class="typing-timer-badge" id="typing-timer-badge">
+              <span>⏱️</span> <span id="typing-timer-value">60s</span>
+            </div>
+
+            <div class="typing-metric-badge" id="typing-wpm-badge">
+              ⚡ WPM: 0
+            </div>
+
+            <div class="typing-metric-badge" id="typing-acc-badge">
+              🎯 Accuracy: 100%
+            </div>
+
+            <div class="typing-duration-group">
+              <span style="font-size: 0.78rem; font-weight: 700; color: #64748b;">Timer:</span>
+              <button type="button" class="typing-duration-btn" id="typing-dur-30"
+                onclick="setTypingDuration(30)">30s</button>
+              <button type="button" class="typing-duration-btn active" id="typing-dur-60"
+                onclick="setTypingDuration(60)">60s</button>
+              <button type="button" class="typing-duration-btn" id="typing-dur-120"
+                onclick="setTypingDuration(120)">120s</button>
+            </div>
+
+            <div style="margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <button type="button" class="btn-outline-dark" onclick="switchTypingParagraph()"
+                title="Switch to a new paragraph">🔀 New Paragraph</button>
+              <button type="button" class="btn-solid-teal" id="btn-typing-start" onclick="startTypingTest()">▶️ Start
+                Test</button>
+              <button type="button" class="btn-outline-dark" onclick="resetTypingTest()">🔄 Reset</button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span class="auth-pill-badge" id="typing-category-pill">Topic: Computer Basics</span>
+            <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;" id="typing-char-counter">0 / 0
+              chars</span>
+          </div>
+
+          <div class="typing-sample-text" id="typing-sample-display">
+            The quick brown fox jumps over the lazy dog. Continuous typing practice increases both your speed and
+            accuracy in computer work.
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="font-weight: 700;">Type the text above here:</label>
+            <textarea id="typing-input-area" class="form-input"
+              style="height: 120px; font-size: 1.05rem; line-height: 1.6;"
+              placeholder="Click 'Start Test' or begin typing here to start timer..."
+              oninput="handleTypingInput()"></textarea>
+          </div>
+
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+            <p style="font-size: 0.85rem; color: #64748b; margin: 0;">
+              💡 <b>Tip:</b> Keep your fingers on Home Row (ASDF - JKL;) and eyes on the sample text.
+            </p>
+            <div style="font-size: 0.8rem; color: #0f766e; font-weight: 600;">
+              🟢 Green = Correct &nbsp;|&nbsp; 🔴 Red = Mistyped &nbsp;|&nbsp; 🔘 Cursor = Current
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-computer-shortcuts" style="display: none;">
+        <h1 class="page-title">Essential Keyboard Shortcuts Trainer</h1>
+        <p class="page-subtitle">Master critical everyday PC keyboard shortcuts with live hardware key detection and
+          interactive challenges.</p>
+
+        <div class="shortcut-trainer-container">
+
+          <div class="shortcut-challenge-card">
+            <div class="shortcut-header-row">
+              <span class="auth-pill-badge" id="shortcut-progress-label">Challenge 1 of 8</span>
+              <span class="streak-badge" id="shortcut-streak-pill">🔥 Streak: 0</span>
+            </div>
+
+            <div class="shortcut-prompt-title" id="shortcut-prompt-action">Copy selected text or item</div>
+            <div class="shortcut-instruction-text" id="shortcut-prompt-desc">Press Ctrl + C on your physical keyboard
+              (or click the glowing keys below).</div>
+
+            <div class="shortcut-target-keys" id="shortcut-target-keys">
+              <span class="key-cap" id="target-key-ctrl">Ctrl</span>
+              <span style="font-weight: 800; font-size: 1.2rem; color: #94a3b8;">+</span>
+              <span class="key-cap" id="target-key-letter">C</span>
+            </div>
+
+            <div id="shortcut-feedback-alert" class="shortcut-feedback-alert" style="display: none;"></div>
+          </div>
+
+          <div class="virtual-keyboard-deck">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: #94a3b8; font-size: 0.82rem;">
+              <span>Interactive PC Keyboard (Type on physical keyboard or click keys):</span>
+              <button class="btn-outline-dark"
+                style="background: #1e293b; color: #f8fafc; border-color: #475569; padding: 4px 12px; font-size: 0.76rem;"
+                onclick="resetShortcutTrainer()">Restart Trainer</button>
+            </div>
+
+            <div class="vk-row">
+              <div class="vk-key" data-key="Escape" onclick="triggerVirtualKey('Escape')">Esc</div>
+              <div class="vk-key" data-key="F1">F1</div>
+              <div class="vk-key" data-key="F2">F2</div>
+              <div class="vk-key" data-key="F3">F3</div>
+              <div class="vk-key" data-key="F4">F4</div>
+              <div class="vk-key" data-key="F5">F5</div>
+              <div class="vk-key" data-key="F6">F6</div>
+              <div class="vk-key" data-key="F7">F7</div>
+              <div class="vk-key" data-key="F8">F8</div>
+              <div class="vk-key" data-key="F9">F9</div>
+              <div class="vk-key" data-key="F10">F10</div>
+              <div class="vk-key" data-key="F11">F11</div>
+              <div class="vk-key" data-key="F12">F12</div>
+            </div>
+
+            <div class="vk-row">
+              <div class="vk-key vk-key-wide" data-key="Tab">Tab</div>
+              <div class="vk-key" data-key="q" onclick="triggerVirtualKey('q')">Q</div>
+              <div class="vk-key" data-key="w" onclick="triggerVirtualKey('w')">W</div>
+              <div class="vk-key" data-key="e" onclick="triggerVirtualKey('e')">E</div>
+              <div class="vk-key" data-key="r" onclick="triggerVirtualKey('r')">R</div>
+              <div class="vk-key" data-key="t" onclick="triggerVirtualKey('t')">T</div>
+              <div class="vk-key" data-key="y" onclick="triggerVirtualKey('y')">Y</div>
+              <div class="vk-key" data-key="u" onclick="triggerVirtualKey('u')">U</div>
+              <div class="vk-key" data-key="i" onclick="triggerVirtualKey('i')">I</div>
+              <div class="vk-key" data-key="o" onclick="triggerVirtualKey('o')">O</div>
+              <div class="vk-key" data-key="p" onclick="triggerVirtualKey('p')">P</div>
+              <div class="vk-key" data-key="Backspace" style="min-width: 60px;">⌫</div>
+            </div>
+
+            <div class="vk-row">
+              <div class="vk-key vk-key-wide" data-key="CapsLock">Caps</div>
+              <div class="vk-key highlight-target" data-key="a" onclick="triggerVirtualKey('a')">A</div>
+              <div class="vk-key highlight-target" data-key="s" onclick="triggerVirtualKey('s')">S</div>
+              <div class="vk-key" data-key="d" onclick="triggerVirtualKey('d')">D</div>
+              <div class="vk-key highlight-target" data-key="f" onclick="triggerVirtualKey('f')">F</div>
+              <div class="vk-key" data-key="g" onclick="triggerVirtualKey('g')">G</div>
+              <div class="vk-key" data-key="h" onclick="triggerVirtualKey('h')">H</div>
+              <div class="vk-key" data-key="j" onclick="triggerVirtualKey('j')">J</div>
+              <div class="vk-key" data-key="k" onclick="triggerVirtualKey('k')">K</div>
+              <div class="vk-key" data-key="l" onclick="triggerVirtualKey('l')">L</div>
+              <div class="vk-key vk-key-wide" data-key="Enter" style="background: #0f766e; color: #fff;">Enter</div>
+            </div>
+
+            <div class="vk-row">
+              <div class="vk-key vk-key-extra-wide" data-key="Shift">Shift</div>
+              <div class="vk-key highlight-target" data-key="z" onclick="triggerVirtualKey('z')">Z</div>
+              <div class="vk-key highlight-target" data-key="x" onclick="triggerVirtualKey('x')">X</div>
+              <div class="vk-key highlight-target" data-key="c" onclick="triggerVirtualKey('c')">C</div>
+              <div class="vk-key highlight-target" data-key="v" onclick="triggerVirtualKey('v')">V</div>
+              <div class="vk-key" data-key="b" onclick="triggerVirtualKey('b')">B</div>
+              <div class="vk-key" data-key="n" onclick="triggerVirtualKey('n')">N</div>
+              <div class="vk-key" data-key="m" onclick="triggerVirtualKey('m')">M</div>
+              <div class="vk-key" data-key=",">&lt;</div>
+              <div class="vk-key" data-key=".">&gt;</div>
+              <div class="vk-key vk-key-extra-wide" data-key="Shift">Shift</div>
+            </div>
+
+            <div class="vk-row">
+              <div class="vk-key vk-key-wide highlight-target" data-key="Control"
+                style="font-weight: 800; color: #38bdf8;" onclick="triggerVirtualKey('Control')">Ctrl</div>
+              <div class="vk-key" data-key="Meta">Win</div>
+              <div class="vk-key" data-key="Alt">Alt</div>
+              <div class="vk-key vk-key-space" data-key=" " onclick="triggerVirtualKey(' ')">Spacebar</div>
+              <div class="vk-key" data-key="Alt">Alt</div>
+              <div class="vk-key vk-key-wide highlight-target" data-key="Control"
+                style="font-weight: 800; color: #38bdf8;" onclick="triggerVirtualKey('Control')">Ctrl</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem;">Essential PC Shortcut Reference</h4>
+            <div style="overflow-x: auto;">
+              <table class="shortcut-cheatsheet-table">
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Windows Combo</th>
+                    <th>Mac Combo</th>
+                    <th>What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Copy</strong></td>
+                    <td><kbd style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Ctrl +
+                        C</kbd></td>
+                    <td>⌘ + C</td>
+                    <td>Duplicates selected content to the clipboard</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Paste</strong></td>
+                    <td><kbd style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Ctrl +
+                        V</kbd></td>
+                    <td>⌘ + V</td>
+                    <td>Pastes clipboard content at the cursor</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cut</strong></td>
+                    <td><kbd style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Ctrl +
+                        X</kbd></td>
+                    <td>⌘ + X</td>
+                    <td>Deletes selection and copies it to clipboard</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Undo</strong></td>
+                    <td><kbd style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Ctrl +
+                        Z</kbd></td>
+                    <td>⌘ + Z</td>
+                    <td>Reverses the most recent edit or action</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Save</strong></td>
+                    <td><kbd style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Ctrl +
+                        S</kbd></td>
+                    <td>⌘ + S</td>
+                    <td>Saves current document immediately</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Select All</strong></td>
+                    <td><kbd style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Ctrl +
+                        A</kbd></td>
+                    <td>⌘ + A</td>
+                    <td>Selects all text or items in the window</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Find / Search</strong></td>
+                    <td><kbd style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Ctrl +
+                        F</kbd></td>
+                    <td>⌘ + F</td>
+                    <td>Searches for words or phrases inside page</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Print to PDF</strong></td>
+                    <td><kbd style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Ctrl +
+                        P</kbd></td>
+                    <td>⌘ + P</td>
+                    <td>Prints document or exports to PDF</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-lifeskills-budget" style="display: none;">
+        <h1 class="page-title">Personal Budget Planner</h1>
+        <div class="page-meta-pills">
+          <span>Educational guidance & interactive finance tool.</span>
+        </div>
+
+        <div class="budget-grid-layout">
+
+          <div class="card">
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label" style="font-weight: 600;" data-i18n="monthlyIncome">Monthly income (Tk)</label>
+              <input type="number" id="budget-income-val" class="form-input" value="25000"
+                oninput="updateBudgetSummary()">
+            </div>
+
+            <h4 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 10px;" data-i18n="expenses">Expenses</h4>
+            <div id="budget-expenses-list">
+
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 1.25rem;">
+              <button class="btn-solid-teal" onclick="openAddExpenseModal()" data-i18n="addExpense">Add expense</button>
+              <button class="btn-outline-dark" onclick="openBudgetExportModal()">Export Summary</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                  <div style="font-size: 0.85rem; color: #64748b;" data-i18n="totalExpenses">Total expenses</div>
+                  <div style="font-size: 1.85rem; font-weight: 800; margin-bottom: 14px;" id="budget-total-expense">Tk
+                    20,500</div>
+
+                  <div style="font-size: 0.85rem; color: #64748b;" data-i18n="remainingBal">Remaining balance</div>
+                  <div style="font-size: 1.85rem; font-weight: 800; margin-bottom: 14px;" id="budget-remaining-bal">Tk
+                    4,500</div>
+
+                  <div style="font-size: 0.85rem; color: #64748b;" data-i18n="savingsRate">Savings rate</div>
+                  <div style="font-size: 1.4rem; font-weight: 800;" id="budget-savings-rate">20%</div>
+                </div>
+
+                <div class="budget-chart-wrapper" id="budget-chart-container"></div>
+              </div>
+
+              <div class="progress-track" style="margin-top: 6px;">
+                <div class="progress-fill" id="budget-rate-bar" style="width: 20%;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 8px;" data-i18n="savingTips">Saving tips
+              </h4>
+              <p style="font-size: 0.9rem; color: #334155; line-height: 1.55;" id="budget-saving-tips-text">
+                Set aside savings first, then spend what is left.<br>
+                Review food and transportation costs weekly to stay within budget.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-lifeskills-cv" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <div>
+            <h1 class="page-title">Career Preparation and CV Writing</h1>
+            <p class="page-subtitle" style="margin-bottom: 0;">Create and preview your professional CV in real-time.</p>
+          </div>
+          <button class="btn-solid-teal" onclick="printCV()">🖨️ Print / Download CV</button>
+        </div>
+
+        <div class="cv-builder-layout">
+
+          <div class="cv-form-column">
+            <div class="card">
+              <h4 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 14px;" data-i18n="cvPracticeForm">CV
+                practice form</h4>
+
+              <div class="form-group">
+                <label class="form-label">Profile Photo</label>
+                <div class="cv-photo-upload-row">
+                  <input type="file" id="cv-field-photo" accept="image/*" class="cv-file-input"
+                    onchange="handleCVPhotoUpload(event)">
+                  <label for="cv-field-photo" class="btn-outline-dark"
+                    style="padding: 7px 14px; font-size: 0.82rem; cursor: pointer;">Upload Photo</label>
+                  <button type="button" class="btn-outline-dark" id="cv-remove-photo-btn" onclick="removeCVPhoto()"
+                    style="padding: 7px 12px; font-size: 0.82rem; display: none;">Remove</button>
+                </div>
+              </div>
+
+              <div class="cv-form-2col">
+                <div class="form-group">
+                  <label class="form-label">Your Name</label>
+                  <input type="text" class="form-input" id="cv-field-name" value="Ayesha Rahman"
+                    oninput="syncCVPreview()">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Professional Title</label>
+                  <input type="text" class="form-input" id="cv-field-title" value="Junior Web Developer"
+                    placeholder="e.g. Web Developer" oninput="syncCVPreview()">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Profile (Professional Summary)</label>
+                <textarea class="form-input cv-textarea" id="cv-field-summary" rows="2"
+                  oninput="syncCVPreview()">Motivated student with strong computer literacy, typing accuracy, and problem-solving skills seeking an entry-level role.</textarea>
+              </div>
+
+              <div class="cv-form-2col">
+                <div class="form-group">
+                  <label class="form-label">Phone</label>
+                  <input type="text" class="form-input" id="cv-field-phone" value="+880 1700-000000"
+                    oninput="syncCVPreview()">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-input" id="cv-field-email" value="ayesha@example.com"
+                    oninput="syncCVPreview()">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-input" id="cv-field-address" value="Dhaka, Bangladesh"
+                  oninput="syncCVPreview()">
+              </div>
+
+              <div class="cv-form-2col">
+                <div class="form-group">
+                  <label class="form-label">Technical Skills</label>
+                  <input type="text" class="form-input" id="cv-field-skills" value="HTML, CSS, MS Word, Excel"
+                    oninput="syncCVPreview()">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Soft Skills</label>
+                  <input type="text" class="form-input" id="cv-field-soft-skills"
+                    value="Communication, Teamwork, Time Management" oninput="syncCVPreview()">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Languages (Language &amp; Level)</label>
+                <input type="text" class="form-input" id="cv-field-languages" value="Bangla (Native), English (Fluent)"
+                  oninput="syncCVPreview()">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Education (Degree, Institution, Year, CGPA)</label>
+                <textarea class="form-input cv-textarea" id="cv-field-edu" rows="2"
+                  oninput="syncCVPreview()">HSC in Science, Dhaka College, 2025, GPA 5.00</textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Work Experience (Job Title, Company, Responsibilities)</label>
+                <textarea class="form-input cv-textarea" id="cv-field-exp" rows="2"
+                  oninput="syncCVPreview()">Library Assistant Volunteer, Dhaka College Library (2025) — Organized digital records and assisted students.</textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Projects (Project Name, Description, Technologies)</label>
+                <textarea class="form-input cv-textarea" id="cv-field-projects" rows="2"
+                  oninput="syncCVPreview()">Personal Budget Tracker — Built an interactive monthly expense planner using HTML, CSS, and JavaScript.</textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Certifications (Certificate &amp; Organization)</label>
+                <input type="text" class="form-input" id="cv-field-certs"
+                  value="Digital Literacy &amp; Office Skills, Jibon Shikkha And Dokkho" oninput="syncCVPreview()">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Volunteer Experience (Organization &amp; Activities)</label>
+                <input type="text" class="form-input" id="cv-field-volunteer"
+                  value="Youth Tech Club — Helped peers learn basic typing and online safety."
+                  oninput="syncCVPreview()">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">References (Reference Details)</label>
+                <input type="text" class="form-input" id="cv-field-references" value="Available upon request"
+                  oninput="syncCVPreview()">
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.25rem;">
+              <h4 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 14px;" data-i18n="checklist">Checklist
+              </h4>
+
+              <div class="checklist-row">
+                <span>Clear name and contact</span>
+                <strong style="color: var(--text-dark);" id="chk-name">Done</strong>
+              </div>
+
+              <div class="checklist-row">
+                <span>Profile photo &amp; summary</span>
+                <strong style="color: var(--text-dark);" id="chk-photo">Optional</strong>
+              </div>
+
+              <div class="checklist-row">
+                <span>Education &amp; Experience</span>
+                <strong style="color: var(--text-dark);" id="chk-edu">Done</strong>
+              </div>
+
+              <div class="checklist-row">
+                <span>Technical &amp; Soft skills</span>
+                <strong style="color: var(--text-dark);" id="chk-skills">Done</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-preview-sheet cv-pro-sheet" id="rendered-cv-sheet">
+            <div class="cv-pro-sidebar">
+              <div class="cv-pro-photo-wrap">
+                <div class="cv-pro-photo-circle" id="cv-photo-circle">
+                  <svg id="cv-photo-placeholder" viewBox="0 0 64 64" width="64" height="64" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <circle cx="32" cy="24" r="10"></circle>
+                    <path d="M16 50c2.5-9 9.5-14 16-14s13.5 5 16 14"></path>
+                  </svg>
+                  <img id="cv-view-photo" src="" alt="Profile Photo" style="display: none;">
+                </div>
+                <div class="cv-pro-photo-caption">PROFILE PHOTO</div>
+              </div>
+
+              <div class="cv-pro-side-block">
+                <div class="cv-pro-side-heading">PROFILE</div>
+                <div class="cv-pro-side-text" id="cv-view-summary">Motivated student with strong computer literacy,
+                  typing accuracy, and problem-solving skills seeking an entry-level role.</div>
+              </div>
+
+              <div class="cv-pro-side-block">
+                <div class="cv-pro-side-heading">CONTACT</div>
+                <div class="cv-pro-side-item" id="cv-view-phone">+880 1700-000000</div>
+                <div class="cv-pro-side-item" id="cv-view-email">ayesha@example.com</div>
+                <div class="cv-pro-side-item" id="cv-view-address">Dhaka, Bangladesh</div>
+              </div>
+
+              <div class="cv-pro-side-block">
+                <div class="cv-pro-side-heading">SKILLS</div>
+                <div class="cv-pro-side-item" id="cv-view-skills">HTML, CSS, MS Word, Excel</div>
+                <div class="cv-pro-side-item" id="cv-view-soft-skills">Communication, Teamwork, Time Management</div>
+              </div>
+
+              <div class="cv-pro-side-block">
+                <div class="cv-pro-side-heading">LANGUAGES</div>
+                <div class="cv-pro-side-text" id="cv-view-languages">Bangla (Native), English (Fluent)</div>
+              </div>
+            </div>
+
+            <div class="cv-pro-main">
+              <div class="cv-pro-header">
+                <h2 class="cv-pro-name" id="cv-view-name">Ayesha Rahman</h2>
+                <div class="cv-pro-title" id="cv-view-title">Junior Web Developer</div>
+              </div>
+
+              <div class="cv-pro-section">
+                <div class="cv-pro-heading">EDUCATION</div>
+                <div class="cv-pro-text" id="cv-view-edu">HSC in Science, Dhaka College, 2025, GPA 5.00</div>
+              </div>
+
+              <div class="cv-pro-section">
+                <div class="cv-pro-heading">WORK EXPERIENCE</div>
+                <div class="cv-pro-text" id="cv-view-exp">Library Assistant Volunteer, Dhaka College Library (2025) —
+                  Organized digital records and assisted students.</div>
+              </div>
+
+              <div class="cv-pro-section">
+                <div class="cv-pro-heading">PROJECTS</div>
+                <div class="cv-pro-text" id="cv-view-projects">Personal Budget Tracker — Built an interactive monthly
+                  expense planner using HTML, CSS, and JavaScript.</div>
+              </div>
+
+              <div class="cv-pro-section">
+                <div class="cv-pro-heading">CERTIFICATIONS</div>
+                <div class="cv-pro-text" id="cv-view-certs">Digital Literacy &amp; Office Skills, Jibon Shikkha And
+                  Dokkho</div>
+              </div>
+
+              <div class="cv-pro-section">
+                <div class="cv-pro-heading">VOLUNTEER EXPERIENCE</div>
+                <div class="cv-pro-text" id="cv-view-volunteer">Youth Tech Club — Helped peers learn basic typing and
+                  online safety.</div>
+              </div>
+
+              <div class="cv-pro-section" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+                <div class="cv-pro-heading">REFERENCES</div>
+                <div class="cv-pro-text" id="cv-view-references">Available upon request</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-progress" style="display: none;">
+        <h1 class="page-title">Learning Progress</h1>
+        <p class="page-subtitle" id="progress-overall-text">Overall progress: 0%</p>
+
+        <div class="progress-track" style="margin-bottom: 2rem;">
+          <div class="progress-fill" id="progress-overall-bar" style="width: 0%;"></div>
+        </div>
+
+        <div class="split-2-col">
+
+          <div class="card">
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem;">Milestones by module</h4>
+
+            <div class="checklist-row">
+              <span>1. Typing Practice</span>
+              <strong id="prog-mod-typing">Not started</strong>
+            </div>
+
+            <div class="checklist-row">
+              <span>2. Keyboard Shortcuts</span>
+              <strong id="prog-mod-shortcuts">Not started</strong>
+            </div>
+
+            <div class="checklist-row">
+              <span>3. Budget Planner</span>
+              <strong id="prog-mod-budget">Not started</strong>
+            </div>
+
+            <div class="checklist-row">
+              <span>4. CV Builder & Export</span>
+              <strong id="prog-mod-cv">Not started</strong>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="card">
+              <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem;">Skill performance</h4>
+
+              <div class="checklist-row">
+                <span>Typing &amp; Shortcuts</span>
+                <strong id="prog-skill-typing">0%</strong>
+              </div>
+
+              <div class="checklist-row">
+                <span>Budget &amp; CV Builder</span>
+                <strong id="prog-skill-budget-cv">0%</strong>
+              </div>
+
+              <div class="checklist-row">
+                <span>AI &amp; Productivity</span>
+                <strong id="prog-skill-ai">0%</strong>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 10px;">Practice tasks</h4>
+              <div style="display: flex; justify-content: space-between; font-size: 1.05rem;">
+                <span>Done</span>
+                <strong id="prog-tasks-done">0 of 12</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-ai-assistant" style="display: none;">
+        <h1 class="page-title">AI Learning Assistant</h1>
+        <div class="page-meta-pills">
+          <span class="sim-notice-pill">Interactive Knowledge Base</span>
+          <span>Ask in English or বাংলা</span>
+        </div>
+
+        <div class="card chat-container">
+          <div id="ai-chat-thread"
+            style="display: flex; flex-direction: column; gap: 1rem; max-height: 360px; overflow-y: auto; padding-right: 4px;">
+            <div class="chat-bubble-user">
+              <strong>You:</strong> What is a file extension?
+            </div>
+
+            <div class="chat-bubble-assistant">
+              <strong>Assistant:</strong> A <strong>file extension</strong> is the short code after the dot in a
+              filename (e.g. <code>.txt</code>, <code>.docx</code>, <code>.pdf</code>). It tells the operating system
+              which program opens the file.
+            </div>
+          </div>
+
+          <div style="margin-top: 8px;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: #64748b; margin-bottom: 6px;">💡 Suggested Questions
+              (Click to Ask):</div>
+            <div class="ai-suggestion-pills">
+              <button type="button" class="ai-pill-btn" onclick="sendAiQuestion('Explain this step')">📌 Explain this step</button>
+              <button type="button" class="ai-pill-btn" onclick="sendAiQuestion('How to improve typing speed')">⌨️ Typing speed tips</button>
+              <button type="button" class="ai-pill-btn" onclick="sendAiQuestion('Essential keyboard shortcuts')">⚡ Essential shortcuts</button>
+              <button type="button" class="ai-pill-btn" onclick="sendAiQuestion('How to plan a monthly budget')">💰 Budget planning tips</button>
+              <button type="button" class="ai-pill-btn" onclick="sendAiQuestion('How to write a CV')">📄 How to write a CV</button>
+              <button type="button" class="ai-pill-btn" onclick="sendAiQuestion('How does progress tracker work')">📈 Progress Tracker</button>
+            </div>
+          </div>
+
+          <div class="chat-input-bar">
+            <input type="text" class="form-input" id="ai-input-field"
+              placeholder="Type your question in English or বাংলা..."
+              onkeydown="if(event.key === 'Enter') sendAiQuestion()">
+            <button class="btn-solid-teal" onclick="sendAiQuestion()">Ask</button>
+            <button class="btn-outline-dark" onclick="sendAiQuestion('Explain this step')">Explain</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-profile" style="display: none;">
+        <h1 class="page-title">My Profile</h1>
+        <p class="page-subtitle">Keep your details up to date.</p>
+
+        <div class="split-2-col">
+
+          <div class="card">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-input" id="prof-name" value="Ayesha Rahman">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="prof-email" value="ayesha@example.com" readonly
+                style="background: #f1f5f9;">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Class or institution</label>
+              <input type="text" class="form-input" id="prof-inst" value="Class 11, Dhaka College">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Preferred language</label>
+              <input type="text" class="form-input" id="prof-lang" value="English">
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 1.5rem;">
+              <button class="btn-solid-teal" onclick="saveProfileChanges()">Save</button>
+              <button class="btn-outline-dark"
+                onclick="showToast('Profile editing enabled. Update fields and click Save.', 'info')">Edit</button>
+              <button class="btn-outline-dark" onclick="openChangePasswordModal()">Change password</button>
+            </div>
+          </div>
+
+          <div class="card" style="align-self: flex-start;">
+            <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem;">Learning summary</h4>
+
+            <div class="checklist-row">
+              <span>Core features active</span>
+              <strong>6</strong>
+            </div>
+
+            <div class="checklist-row">
+              <span>Typing tests completed</span>
+              <strong>4</strong>
+            </div>
+
+            <div class="checklist-row">
+              <span>Average score</span>
+              <strong>88%</strong>
+            </div>
+
+            <div class="checklist-row">
+              <span>Practice tasks</span>
+              <strong>7</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-viewport" id="viewport-admin" style="display: none;">
+
+        <div class="dash-hero-banner">
+          <div class="dash-hero-content">
+            <span class="dash-hero-pill">🛡️ Administrator Control Center</span>
+            <h1 class="page-title" style="color: #ffffff; margin-bottom: 6px;">Administration &amp; Learner Management
+            </h1>
+            <p class="page-subtitle" style="color: #a7f3d0; margin-bottom: 0;">Manage registered learners and core learning modules.</p>
+          </div>
+          <div class="dash-hero-actions">
+            <button class="btn-dash-light" onclick="adminAddDemoStudent()">+ Add Student</button>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">👥</div>
+            <div>
+              <div class="admin-stat-num" id="admin-kpi-students">1</div>
+              <div class="admin-stat-label">Registered Students</div>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon" style="background: #fef3c7; color: #b45309;">📦</div>
+            <div>
+              <div class="admin-stat-num" id="admin-kpi-lessons">6</div>
+              <div class="admin-stat-label">Core Modules</div>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">🏆</div>
+            <div>
+              <div class="admin-stat-num" id="admin-kpi-avg">78%</div>
+              <div class="admin-stat-label">Average Performance</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.75rem;" id="admin-students-section">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">Registered Students &amp; Learner
+                Progress</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">Live tracking of student
+                registrations, module completion, and skill performance.</p>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span class="dash-status-pill done" id="admin-student-count"
+                style="font-size: 0.8rem; padding: 6px 14px;">1 Learners Registered</span>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Student Info</th>
+                  <th>Institution / Class</th>
+                  <th>Progress</th>
+                  <th>Avg Score</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-students-table-body">
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 800;" data-i18n="manageLessons">Manage Modules</h3>
+            <button class="btn-solid-teal" onclick="adminAddLesson()" data-i18n="addLesson">+ Add Module</button>
+          </div>
+
+          <div id="admin-lessons-list">
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+
+
+  <div class="modal-overlay" id="modal-forgot-password">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Reset Password</h3>
+        <button type="button" class="btn-input-addon" style="border: none; background: transparent; font-size: 1.25rem;"
+          onclick="closeForgotPasswordModal()">&times;</button>
+      </div>
+      <form onsubmit="handlePasswordReset(event)">
+        <p style="font-size: 0.88rem; color: #475569; margin-bottom: 1rem; line-height: 1.5;">
+          Enter your registered email address. We will verify your account and provide your password.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Email address (required)</label>
+          <input type="email" id="reset-email-input" class="form-input" placeholder="ayesha@example.com" required>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 1.25rem;">
+          <button type="button" class="btn-outline-dark" onclick="closeForgotPasswordModal()">Cancel</button>
+          <button type="submit" class="btn-solid-teal">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-add-expense">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add Expense Item</h3>
+        <button type="button" class="btn-input-addon" style="border: none; background: transparent; font-size: 1.25rem;"
+          onclick="closeAddExpenseModal()">&times;</button>
+      </div>
+      <form onsubmit="handleAddExpenseSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Expense Category / Name (required)</label>
+          <input type="text" id="new-expense-name" class="form-input" placeholder="e.g. Internet Bill, Books" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Amount (Tk, required)</label>
+          <input type="number" id="new-expense-amount" class="form-input" placeholder="e.g. 1500" min="1" required>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 1.25rem;">
+          <button type="button" class="btn-outline-dark" onclick="closeAddExpenseModal()">Cancel</button>
+          <button type="submit" class="btn-solid-teal">Add to Budget</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-change-password">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Change Password</h3>
+        <button type="button" class="btn-input-addon" style="border: none; background: transparent; font-size: 1.25rem;"
+          onclick="closeChangePasswordModal()">&times;</button>
+      </div>
+      <form onsubmit="handleChangePasswordSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Current Password (required)</label>
+          <input type="password" id="old-pass-input" class="form-input" placeholder="Enter current password" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Password (required)</label>
+          <input type="password" id="new-pass-input" class="form-input"
+            placeholder="Enter new password (min 6 characters)" minlength="6" required>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 1.25rem;">
+          <button type="button" class="btn-outline-dark" onclick="closeChangePasswordModal()">Cancel</button>
+          <button type="submit" class="btn-solid-teal">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-export-budget">
+    <div class="modal-box" style="max-width: 520px; width: 92%;">
+      <div class="modal-header">
+        <h3 style="display: flex; align-items: center; gap: 8px;">📊 Monthly Budget Statement</h3>
+        <button type="button" class="btn-input-addon" style="border: none; background: transparent; font-size: 1.25rem;"
+          onclick="closeBudgetExportModal()">&times;</button>
+      </div>
+      <div id="budget-export-content"
+        style="font-family: inherit; font-size: 0.9rem; line-height: 1.6; color: #334155; margin-top: 10px;">
+
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 1.5rem; flex-wrap: wrap;">
+        <button type="button" class="btn-outline-dark" onclick="copyBudgetSummary()">📋 Copy Summary</button>
+        <button type="button" class="btn-outline-dark" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button type="button" class="btn-solid-teal" onclick="closeBudgetExportModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-typing-scorecard">
+    <div class="modal-box" style="max-width: 480px; width: 92%; text-align: center;">
+      <div class="modal-header" style="justify-content: center; position: relative;">
+        <h3 style="display: flex; align-items: center; gap: 8px; font-size: 1.3rem;">
+          🏆 Typing Speed Results
+        </h3>
+        <button type="button" class="btn-input-addon"
+          style="position: absolute; right: 0; top: 0; border: none; background: transparent; font-size: 1.3rem;"
+          onclick="closeTypingScorecard()">&times;</button>
+      </div>
+
+      <div style="padding: 10px 0;">
+        <div id="scorecard-rank-badge"
+          style="display: inline-block; padding: 6px 18px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; background: #e6f4f1; color: #0f766e;">
+          🌟 Pro Typist
+        </div>
+        <p id="scorecard-feedback-msg" style="color: #475569; font-size: 0.92rem; margin-bottom: 1.25rem;">
+          Awesome performance! Your typing speed is above the student average.
+        </p>
+
+        <div class="typing-scorecard-grid">
+          <div class="typing-scorecard-item">
+            <div class="typing-scorecard-num" id="scorecard-wpm" style="color: #0f766e;">0</div>
+            <div class="typing-scorecard-label">WPM Speed</div>
+          </div>
+          <div class="typing-scorecard-item">
+            <div class="typing-scorecard-num" id="scorecard-acc" style="color: #2563eb;">100%</div>
+            <div class="typing-scorecard-label">Accuracy</div>
+          </div>
+          <div class="typing-scorecard-item">
+            <div class="typing-scorecard-num" id="scorecard-chars" style="color: #d97706;">0</div>
+            <div class="typing-scorecard-label">Chars Typed</div>
+          </div>
+          <div class="typing-scorecard-item">
+            <div class="typing-scorecard-num" id="scorecard-time" style="color: #7c3aed;">60s</div>
+            <div class="typing-scorecard-label">Time Elapsed</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: center; margin-top: 1.25rem;">
+        <button type="button" class="btn-outline-dark" onclick="closeTypingScorecard()">Close</button>
+        <button type="button" class="btn-solid-teal" onclick="retryTypingFromScorecard()">🔄 Try Another
+          Paragraph</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-service.js?v=9.4"></script>
+  <script src="js/app.js?v=9.4"></script>
+</body>
+
+</html>
